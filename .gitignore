@@ -26,3 +26,9 @@ resources/envelope_data/envelopes.pickle
 resources/envelope_data/envelopes - Copy.pickle
 .idea/
 output/
+/datasets/
+/.venv/
+/tmp/
+__pycache__/
+/resources/istat_data/istat_microdata_*.csv
+*.egg-info/

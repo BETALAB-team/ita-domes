@@ -7,6 +7,13 @@ import numpy as np
 from funcs.aux_functions import wrn
 import random
 
+
+def appliance_profile_weights():
+    daily = np.array([.25, .25, .25, .25, .25, .25, .325, .425, .425, .325, .275, .325,
+                      .325, .325, .325, .275, .35, .45, .45, .5, .5, .5, .375, .375])
+    yearly = np.tile(daily, 365)
+    return yearly / yearly.sum()
+
 #%% ---------------------------------------------------------------------------------------------------
 #%% Useful functions to create the schedule archetypes
 
@@ -519,13 +526,9 @@ class User:
         # Occupancy residenziale weekend e weekday
         # Appliances = media Appliance e lights
                 
-        App_w = np.array([0.25,0.25,0.25,0.25,0.25,0.25, 0.325,0.425,0.425, 0.325,0.275,0.325,
-                0.325,0.325,0.325, 0.275,0.35, 0.45,0.45, 0.5, 0.5,0.5,  0.375,0.375])
-        # App_we = App_w
-
-        yearly = np.hstack([App_w]*365)    
-        self.appliances = yearly/yearly.sum() * Totale_app # schedule in W
-        self.lighting = yearly/yearly.sum() * Totale_lights # schedule in W
+        weights = appliance_profile_weights()
+        self.appliances = weights * Totale_app # schedule in W
+        self.lighting = weights * Totale_lights # schedule in W
         
     def substitute_istat_coolingTSP(self,istatdata):
         giorni_raff = istatdata['q_5_7']	#Frequenza di utilizzo dell'impianto di co

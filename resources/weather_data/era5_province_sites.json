@@ -1,0 +1,862 @@
+[
+  {
+    "region": "Piemonte",
+    "province": "TO",
+    "site": "Torino",
+    "latitude": 45.0703,
+    "longitude": 7.6869
+  },
+  {
+    "region": "Piemonte",
+    "province": "VC",
+    "site": "VC",
+    "latitude": 45.32639,
+    "longitude": 8.39056,
+    "elevation": 132.0
+  },
+  {
+    "region": "Piemonte",
+    "province": "NO",
+    "site": "NO",
+    "latitude": 45.54972,
+    "longitude": 8.69472,
+    "elevation": 173.0
+  },
+  {
+    "region": "Piemonte",
+    "province": "CN",
+    "site": "CN",
+    "latitude": 44.33694,
+    "longitude": 7.56306,
+    "elevation": 575.0
+  },
+  {
+    "region": "Piemonte",
+    "province": "AT",
+    "site": "AT",
+    "latitude": 44.91944,
+    "longitude": 8.19111,
+    "elevation": 175.0
+  },
+  {
+    "region": "Piemonte",
+    "province": "AL",
+    "site": "AL",
+    "latitude": 44.93889,
+    "longitude": 8.705,
+    "elevation": 90.0
+  },
+  {
+    "region": "Piemonte",
+    "province": "BI",
+    "site": "BI",
+    "latitude": 45.47472,
+    "longitude": 8.17083,
+    "elevation": 226.0
+  },
+  {
+    "region": "Piemonte",
+    "province": "VB",
+    "site": "VB",
+    "latitude": 45.92583,
+    "longitude": 8.54972,
+    "elevation": 202.0
+  },
+  {
+    "region": "ValledAosta",
+    "province": "AO",
+    "site": "Aosta",
+    "latitude": 45.737,
+    "longitude": 7.3201
+  },
+  {
+    "region": "Liguria",
+    "province": "IM",
+    "site": "IM",
+    "latitude": 43.82278,
+    "longitude": 7.78639,
+    "elevation": 61.0
+  },
+  {
+    "region": "Liguria",
+    "province": "SV",
+    "site": "SV",
+    "latitude": 44.25806,
+    "longitude": 8.44944,
+    "elevation": 170.0
+  },
+  {
+    "region": "Liguria",
+    "province": "GE",
+    "site": "Genova",
+    "latitude": 44.4056,
+    "longitude": 8.9463
+  },
+  {
+    "region": "Liguria",
+    "province": "SP",
+    "site": "SP",
+    "latitude": 44.07139,
+    "longitude": 9.93833,
+    "elevation": 360.0
+  },
+  {
+    "region": "Lombardia",
+    "province": "VA",
+    "site": "VA",
+    "latitude": 45.81361,
+    "longitude": 8.615,
+    "elevation": 193.0
+  },
+  {
+    "region": "Lombardia",
+    "province": "CO",
+    "site": "CO",
+    "latitude": 45.71833,
+    "longitude": 9.08556,
+    "elevation": 322.0
+  },
+  {
+    "region": "Lombardia",
+    "province": "SO",
+    "site": "SO",
+    "latitude": 46.16667,
+    "longitude": 9.86667,
+    "elevation": 307.0
+  },
+  {
+    "region": "Lombardia",
+    "province": "MI",
+    "site": "Milano",
+    "latitude": 45.4642,
+    "longitude": 9.19
+  },
+  {
+    "region": "Lombardia",
+    "province": "BG",
+    "site": "BG",
+    "latitude": 45.71667,
+    "longitude": 9.68333,
+    "elevation": 290.0
+  },
+  {
+    "region": "Lombardia",
+    "province": "BS",
+    "site": "BS",
+    "latitude": 45.43333,
+    "longitude": 10.03333,
+    "elevation": 93.0
+  },
+  {
+    "region": "Lombardia",
+    "province": "PV",
+    "site": "PV",
+    "latitude": 45.23333,
+    "longitude": 8.68333,
+    "elevation": 106.0
+  },
+  {
+    "region": "Lombardia",
+    "province": "CR",
+    "site": "CR",
+    "latitude": 45.45,
+    "longitude": 9.65,
+    "elevation": 96.0
+  },
+  {
+    "region": "Lombardia",
+    "province": "MN",
+    "site": "MN",
+    "latitude": 44.96667,
+    "longitude": 10.76667,
+    "elevation": 22.0
+  },
+  {
+    "region": "Lombardia",
+    "province": "LC",
+    "site": "LC",
+    "latitude": 45.83944,
+    "longitude": 9.34833,
+    "elevation": 237.0
+  },
+  {
+    "region": "Lombardia",
+    "province": "LO",
+    "site": "LO",
+    "latitude": 45.23333,
+    "longitude": 9.4,
+    "elevation": 60.0
+  },
+  {
+    "region": "Lombardia",
+    "province": "MB",
+    "site": "MB",
+    "latitude": 45.54194,
+    "longitude": 9.20583,
+    "elevation": 142.0
+  },
+  {
+    "region": "TrentinoAltoAdige",
+    "province": "BZ",
+    "site": "BZ",
+    "latitude": 46.49972,
+    "longitude": 11.34333,
+    "elevation": 265.0
+  },
+  {
+    "region": "TrentinoAltoAdige",
+    "province": "TN",
+    "site": "Trento",
+    "latitude": 46.0748,
+    "longitude": 11.1217
+  },
+  {
+    "region": "Veneto",
+    "province": "VR",
+    "site": "VR",
+    "latitude": 45.35306,
+    "longitude": 11.01028,
+    "elevation": 39.0
+  },
+  {
+    "region": "Veneto",
+    "province": "VI",
+    "site": "VI",
+    "latitude": 45.72056,
+    "longitude": 11.57611,
+    "elevation": 182.0
+  },
+  {
+    "region": "Veneto",
+    "province": "BL",
+    "site": "BL",
+    "latitude": 46.01611,
+    "longitude": 11.89472,
+    "elevation": 267.0
+  },
+  {
+    "region": "Veneto",
+    "province": "TV",
+    "site": "TV",
+    "latitude": 45.695,
+    "longitude": 11.94806,
+    "elevation": 50.0
+  },
+  {
+    "region": "Veneto",
+    "province": "VE",
+    "site": "Venezia Mestre",
+    "latitude": 45.4905,
+    "longitude": 12.2421
+  },
+  {
+    "region": "Veneto",
+    "province": "PD",
+    "site": "PD",
+    "latitude": 45.21472,
+    "longitude": 11.73528,
+    "elevation": 6.0
+  },
+  {
+    "region": "Veneto",
+    "province": "RO",
+    "site": "RO",
+    "latitude": 45.09306,
+    "longitude": 11.72083,
+    "elevation": 6.0
+  },
+  {
+    "region": "FriuliVeneziaGiulia",
+    "province": "UD",
+    "site": "UD",
+    "latitude": 46.02417,
+    "longitude": 13.11389,
+    "elevation": 80.0
+  },
+  {
+    "region": "FriuliVeneziaGiulia",
+    "province": "GO",
+    "site": "GO",
+    "latitude": 45.88333,
+    "longitude": 13.5,
+    "elevation": 30.0
+  },
+  {
+    "region": "FriuliVeneziaGiulia",
+    "province": "TS",
+    "site": "Trieste",
+    "latitude": 45.6495,
+    "longitude": 13.7768
+  },
+  {
+    "region": "FriuliVeneziaGiulia",
+    "province": "PN",
+    "site": "PN",
+    "latitude": 45.95,
+    "longitude": 12.65,
+    "elevation": 30.0
+  },
+  {
+    "region": "EmiliaRomagna",
+    "province": "PC",
+    "site": "PC",
+    "latitude": 45.055,
+    "longitude": 9.67972,
+    "elevation": 51.0
+  },
+  {
+    "region": "EmiliaRomagna",
+    "province": "PR",
+    "site": "PR",
+    "latitude": 44.80167,
+    "longitude": 10.3275,
+    "elevation": 57.0
+  },
+  {
+    "region": "EmiliaRomagna",
+    "province": "RE",
+    "site": "RE",
+    "latitude": 44.69778,
+    "longitude": 10.63361,
+    "elevation": 56.0
+  },
+  {
+    "region": "EmiliaRomagna",
+    "province": "MO",
+    "site": "MO",
+    "latitude": 44.65639,
+    "longitude": 10.91694,
+    "elevation": 37.0
+  },
+  {
+    "region": "EmiliaRomagna",
+    "province": "BO",
+    "site": "Bologna",
+    "latitude": 44.4949,
+    "longitude": 11.3426
+  },
+  {
+    "region": "EmiliaRomagna",
+    "province": "FE",
+    "site": "FE",
+    "latitude": 44.8325,
+    "longitude": 11.62111,
+    "elevation": 6.0
+  },
+  {
+    "region": "EmiliaRomagna",
+    "province": "RA",
+    "site": "RA",
+    "latitude": 44.415,
+    "longitude": 12.2,
+    "elevation": 2.0
+  },
+  {
+    "region": "EmiliaRomagna",
+    "province": "FC",
+    "site": "FC",
+    "latitude": 44.13833,
+    "longitude": 12.24361,
+    "elevation": 42.0
+  },
+  {
+    "region": "EmiliaRomagna",
+    "province": "RN",
+    "site": "RN",
+    "latitude": 44.05917,
+    "longitude": 12.57361,
+    "elevation": 7.0
+  },
+  {
+    "region": "Toscana",
+    "province": "MS",
+    "site": "MS",
+    "latitude": 44.06389,
+    "longitude": 10.08167,
+    "elevation": 90.0
+  },
+  {
+    "region": "Toscana",
+    "province": "LU",
+    "site": "LU",
+    "latitude": 43.89917,
+    "longitude": 10.24556,
+    "elevation": 5.0
+  },
+  {
+    "region": "Toscana",
+    "province": "PT",
+    "site": "PT",
+    "latitude": 43.94722,
+    "longitude": 10.99167,
+    "elevation": 130.0
+  },
+  {
+    "region": "Toscana",
+    "province": "FI",
+    "site": "Firenze",
+    "latitude": 43.7696,
+    "longitude": 11.2558
+  },
+  {
+    "region": "Toscana",
+    "province": "LI",
+    "site": "LI",
+    "latitude": 43.58361,
+    "longitude": 10.46667,
+    "elevation": 15.0
+  },
+  {
+    "region": "Toscana",
+    "province": "PI",
+    "site": "PI",
+    "latitude": 43.77083,
+    "longitude": 10.38389,
+    "elevation": 5.0
+  },
+  {
+    "region": "Toscana",
+    "province": "AR",
+    "site": "AR",
+    "latitude": 43.58917,
+    "longitude": 11.55,
+    "elevation": 206.0
+  },
+  {
+    "region": "Toscana",
+    "province": "SI",
+    "site": "SI",
+    "latitude": 43.09167,
+    "longitude": 11.43889,
+    "elevation": 189.0
+  },
+  {
+    "region": "Toscana",
+    "province": "GR",
+    "site": "GR",
+    "latitude": 42.70583,
+    "longitude": 11.14472,
+    "elevation": 40.0
+  },
+  {
+    "region": "Toscana",
+    "province": "PO",
+    "site": "PO",
+    "latitude": 43.76833,
+    "longitude": 11.04944,
+    "elevation": 120.0
+  },
+  {
+    "region": "Umbria",
+    "province": "PG",
+    "site": "Perugia",
+    "latitude": 43.1107,
+    "longitude": 12.3908
+  },
+  {
+    "region": "Umbria",
+    "province": "TR",
+    "site": "TR",
+    "latitude": 42.53444,
+    "longitude": 12.7675,
+    "elevation": 370.0
+  },
+  {
+    "region": "Marche",
+    "province": "PU",
+    "site": "PU",
+    "latitude": 43.88333,
+    "longitude": 12.86667,
+    "elevation": 20.0
+  },
+  {
+    "region": "Marche",
+    "province": "AN",
+    "site": "Ancona",
+    "latitude": 43.6158,
+    "longitude": 13.5189
+  },
+  {
+    "region": "Marche",
+    "province": "MC",
+    "site": "MC",
+    "latitude": 43.13333,
+    "longitude": 13.06667,
+    "elevation": 581.0
+  },
+  {
+    "region": "Marche",
+    "province": "AP",
+    "site": "AP",
+    "latitude": 42.81667,
+    "longitude": 13.51667,
+    "elevation": 180.0
+  },
+  {
+    "region": "Marche",
+    "province": "FM",
+    "site": "FM",
+    "latitude": 43.25,
+    "longitude": 13.75,
+    "elevation": 5.0
+  },
+  {
+    "region": "Lazio",
+    "province": "VT",
+    "site": "VT",
+    "latitude": 42.47639,
+    "longitude": 12.00722,
+    "elevation": 327.0
+  },
+  {
+    "region": "Lazio",
+    "province": "RI",
+    "site": "RI",
+    "latitude": 42.4225,
+    "longitude": 12.81194,
+    "elevation": 378.0
+  },
+  {
+    "region": "Lazio",
+    "province": "RM",
+    "site": "Roma",
+    "latitude": 41.9028,
+    "longitude": 12.4964
+  },
+  {
+    "region": "Lazio",
+    "province": "LT",
+    "site": "LT",
+    "latitude": 41.46972,
+    "longitude": 12.9,
+    "elevation": 23.0
+  },
+  {
+    "region": "Lazio",
+    "province": "FR",
+    "site": "FR",
+    "latitude": 41.64,
+    "longitude": 13.32,
+    "elevation": 179.0
+  },
+  {
+    "region": "Abruzzo",
+    "province": "AQ",
+    "site": "L'Aquila",
+    "latitude": 42.3498,
+    "longitude": 13.3995
+  },
+  {
+    "region": "Abruzzo",
+    "province": "TE",
+    "site": "TE",
+    "latitude": 42.66667,
+    "longitude": 13.7,
+    "elevation": 275.0
+  },
+  {
+    "region": "Abruzzo",
+    "province": "PE",
+    "site": "PE",
+    "latitude": 42.46667,
+    "longitude": 14.21667,
+    "elevation": 5.0
+  },
+  {
+    "region": "Abruzzo",
+    "province": "CH",
+    "site": "CH",
+    "latitude": 42.35,
+    "longitude": 14.16667,
+    "elevation": 325.0
+  },
+  {
+    "region": "Molise",
+    "province": "CB",
+    "site": "Campobasso",
+    "latitude": 41.5603,
+    "longitude": 14.6627
+  },
+  {
+    "region": "Molise",
+    "province": "IS",
+    "site": "IS",
+    "latitude": 41.71,
+    "longitude": 14.2,
+    "elevation": 660.0
+  },
+  {
+    "region": "Campania",
+    "province": "NA",
+    "site": "Napoli",
+    "latitude": 40.8518,
+    "longitude": 14.2681
+  },
+  {
+    "region": "Campania",
+    "province": "CE",
+    "site": "CE",
+    "latitude": 41.15,
+    "longitude": 14.2,
+    "elevation": 65.0
+  },
+  {
+    "region": "Campania",
+    "province": "BN",
+    "site": "BN",
+    "latitude": 41.05,
+    "longitude": 14.55,
+    "elevation": 270.0
+  },
+  {
+    "region": "Campania",
+    "province": "AV",
+    "site": "AV",
+    "latitude": 41.03333,
+    "longitude": 14.98333,
+    "elevation": 309.0
+  },
+  {
+    "region": "Campania",
+    "province": "SA",
+    "site": "SA",
+    "latitude": 40.06667,
+    "longitude": 15.51667,
+    "elevation": 5.0
+  },
+  {
+    "region": "Puglia",
+    "province": "FG",
+    "site": "FG",
+    "latitude": 41.33667,
+    "longitude": 15.38306,
+    "elevation": 233.0
+  },
+  {
+    "region": "Puglia",
+    "province": "BA",
+    "site": "Bari",
+    "latitude": 41.1171,
+    "longitude": 16.8719
+  },
+  {
+    "region": "Puglia",
+    "province": "TA",
+    "site": "TA",
+    "latitude": 40.43917,
+    "longitude": 17.43056,
+    "elevation": 100.0
+  },
+  {
+    "region": "Puglia",
+    "province": "BR",
+    "site": "BR",
+    "latitude": 40.55861,
+    "longitude": 17.85167,
+    "elevation": 53.0
+  },
+  {
+    "region": "Puglia",
+    "province": "LE",
+    "site": "LE",
+    "latitude": 40.23667,
+    "longitude": 18.44139,
+    "elevation": 24.0
+  },
+  {
+    "region": "Puglia",
+    "province": "BT",
+    "site": "BT",
+    "latitude": 41.24667,
+    "longitude": 16.41528,
+    "elevation": 63.0
+  },
+  {
+    "region": "Basilicata",
+    "province": "PZ",
+    "site": "Potenza",
+    "latitude": 40.6404,
+    "longitude": 15.8056
+  },
+  {
+    "region": "Basilicata",
+    "province": "MT",
+    "site": "MT",
+    "latitude": 40.65556,
+    "longitude": 16.48722,
+    "elevation": 475.0
+  },
+  {
+    "region": "Calabria",
+    "province": "CS",
+    "site": "CS",
+    "latitude": 39.52028,
+    "longitude": 16.14083,
+    "elevation": 185.0
+  },
+  {
+    "region": "Calabria",
+    "province": "CZ",
+    "site": "Catanzaro",
+    "latitude": 38.9098,
+    "longitude": 16.5877
+  },
+  {
+    "region": "Calabria",
+    "province": "RC",
+    "site": "RC",
+    "latitude": 38.10778,
+    "longitude": 15.65083,
+    "elevation": 15.0
+  },
+  {
+    "region": "Calabria",
+    "province": "KR",
+    "site": "KR",
+    "latitude": 39.08694,
+    "longitude": 17.13083,
+    "elevation": 10.0
+  },
+  {
+    "region": "Calabria",
+    "province": "VV",
+    "site": "VV",
+    "latitude": 38.67722,
+    "longitude": 16.10639,
+    "elevation": 498.0
+  },
+  {
+    "region": "Sicilia",
+    "province": "TP",
+    "site": "TP",
+    "latitude": 37.9475,
+    "longitude": 12.66139,
+    "elevation": 180.0
+  },
+  {
+    "region": "Sicilia",
+    "province": "PA",
+    "site": "Palermo",
+    "latitude": 38.1157,
+    "longitude": 13.3615
+  },
+  {
+    "region": "Sicilia",
+    "province": "ME",
+    "site": "ME",
+    "latitude": 38.14111,
+    "longitude": 15.01944,
+    "elevation": 70.0
+  },
+  {
+    "region": "Sicilia",
+    "province": "AG",
+    "site": "AG",
+    "latitude": 37.23778,
+    "longitude": 13.63583,
+    "elevation": 40.0
+  },
+  {
+    "region": "Sicilia",
+    "province": "CL",
+    "site": "CL",
+    "latitude": 37.15889,
+    "longitude": 14.33361,
+    "elevation": 70.0
+  },
+  {
+    "region": "Sicilia",
+    "province": "EN",
+    "site": "EN",
+    "latitude": 37.5175,
+    "longitude": 14.17611,
+    "elevation": 350.0
+  },
+  {
+    "region": "Sicilia",
+    "province": "CT",
+    "site": "CT",
+    "latitude": 37.44361,
+    "longitude": 15.06889,
+    "elevation": 10.0
+  },
+  {
+    "region": "Sicilia",
+    "province": "RG",
+    "site": "RG",
+    "latitude": 36.95389,
+    "longitude": 14.67639,
+    "elevation": 650.0
+  },
+  {
+    "region": "Sicilia",
+    "province": "SR",
+    "site": "SR",
+    "latitude": 37.06194,
+    "longitude": 15.15917,
+    "elevation": 90.0
+  },
+  {
+    "region": "Sardegna",
+    "province": "SS",
+    "site": "SS",
+    "latitude": 40.74028,
+    "longitude": 8.53861,
+    "elevation": 150.0
+  },
+  {
+    "region": "Sardegna",
+    "province": "NU",
+    "site": "NU",
+    "latitude": 40.34111,
+    "longitude": 9.28139,
+    "elevation": 490.0
+  },
+  {
+    "region": "Sardegna",
+    "province": "CA",
+    "site": "Cagliari",
+    "latitude": 39.2238,
+    "longitude": 9.1217
+  },
+  {
+    "region": "Sardegna",
+    "province": "OR",
+    "site": "OR",
+    "latitude": 39.98278,
+    "longitude": 8.61472,
+    "elevation": 14.0
+  },
+  {
+    "region": "Sardegna",
+    "province": "OT",
+    "site": "OT",
+    "latitude": 40.92972,
+    "longitude": 9.15056,
+    "elevation": 488.0
+  },
+  {
+    "region": "Sardegna",
+    "province": "OG",
+    "site": "OG",
+    "latitude": 39.79306,
+    "longitude": 9.60639,
+    "elevation": 46.0
+  },
+  {
+    "region": "Sardegna",
+    "province": "VS",
+    "site": "VS",
+    "latitude": 39.52639,
+    "longitude": 8.92139,
+    "elevation": 100.0
+  },
+  {
+    "region": "Sardegna",
+    "province": "CI",
+    "site": "CI",
+    "latitude": 39.28389,
+    "longitude": 8.51917,
+    "elevation": 208.0
+  }
+]

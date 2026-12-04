@@ -75,7 +75,7 @@ from classes.HVAC_Systems import _Heating_GRINS, _Cooling_GRINS
 
 
 
-def process_building_data(istat_data, envelopes_data, consumption_appliances, user_data):
+def process_building_data(istat_data, envelopes_data, consumption_appliances, user_data, *, province_by_region=None):
     
     tic = time.process_time()
     
@@ -192,7 +192,8 @@ def process_building_data(istat_data, envelopes_data, consumption_appliances, us
         building_data[i]['Location']['Regione']   = regioni[istat['reg'].loc[i]]       
         building_data[i]['Location']['Provincia'] = scegli_provincia_distr(building_data[i]['Location']['Regione'], 
                                                                     istat.loc[i]['rand'], 
-                                                                    sort_by = 'Numero_edifici')
+                                                                    sort_by = 'Numero_edifici',
+                                                                    province_by_region=province_by_region)
 
 
     comp_time = time.process_time() - tic

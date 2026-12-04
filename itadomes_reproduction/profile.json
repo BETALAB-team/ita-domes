@@ -1,0 +1,28 @@
+{
+  "manuscript": "Draft_manuscript_illustrated_2013_2022_geometry.docx",
+  "manuscript_sha256": "13f4b2e6380556d2ffd23e8e6e1d83a61a7ea479880f048757e301d483e3c125",
+  "files": {
+    "arera_holdout.csv": "fa7af144a2c8e71566fec182312a127c9e732d80adcece44d7a6a65bb23ca2f9",
+    "arera_monthly.csv": "9d6ed4048f56817615e599c91da4a04986e0481412ae4a8fbefddbe6e46b98ff",
+    "case.json": "8eb4b98126777ecdceff31c0f027ea90d488e39d73105b1e481888077ad6c140",
+    "eurostat_end_use.json": "8ac6e040851bfa772321f7c3f7335ee7521fe0080819eb4682d34888c67f7fd2",
+    "figure_captions.json": "5f949d93953f0168f68aa35f9f0963e5feef5b4a14536c198b00119e1b0d124a",
+    "fixed_proxy_archetypes.csv": "28a98092bbe6f2e03110d9838016c0f63048cf3c6e43f980756be95a09d500ba",
+    "manuscript_tables.json": "82748242fcdbc88c2c5b1bd559ca58d608d4a0fd3fa0b6bd856c6fa20644d3e6",
+    "regional_archetypes.csv": "82be3ccf3eac193489818ee4e5ee9d786a9abe3b562a198cf0fab7a7d7c5c42d",
+    "regions.dbf": "663cfb3eb010eae289dae7cf622b066d54a4a93a681f025e3587c8cdd20cfa8e",
+    "regions.shp": "d48cdfca99ed74f9a8ff42ec3ab4cfc804144360b0b55dd767781bfcf46cd369",
+    "regions.shx": "0b8480e6ba37bc34089c5f7d777f6a694e95842e7029af4efe0ff3187ba03362",
+    "reference_figures/figure_01.png": "06abaf29b49993380b0985b2535f0e0560a34868b0eac982f0fb68b14cc18c44",
+    "reference_figures/figure_02.png": "c430900856ba7e3ee3749163f8cfdd9c7557beb7b08f3baa8b3534623fb625ee",
+    "reference_figures/figure_03.png": "e1fc3f203d8725e0f663b60f4bf5e0d39d67241527440b511f1bea889ad5ca30",
+    "reference_figures/figure_04.png": "fb29fb82e450d1a5da36c4993f1c0a91d7218ba657bc2087f3f33c83486abb68",
+    "reference_figures/figure_05.png": "bef951cc98333a9630a5f034d8965fe267e3baba5ce53ecb7ddc852d65ee446e",
+    "reference_figures/figure_06.png": "3a2f144c31239b99f3dcbfc8a918186dc7aa90479e4190dadb4b81cc81cf2248",
+    "reference_figures/figure_07.png": "7c7250e4ed3cef2eaade1d8c4cad9e108125436be851212aae27a4d3543c6e54",
+    "reference_figures/figure_08.png": "0dee0a712c90a2c3bc53ee48346cbff92da77cf1a54bd97c8929c72365c4f0c5",
+    "reference_figures/figure_09.png": "7f6fe60b28c78cddee3555f119c9dc9261bc2f60fc1e577fcf813e5b1661065a",
+    "reference_figures/figure_10.png": "8bb07628a5f94844b8149e6dea78bc13b13da6e7211a118281e8d3a31fff730d",
+    "reference_figures/figure_11.png": "e96f7c1c8cb5023a0dfbb49ab04630302edc3e35cb39a7b5fec445f62d7338d3"
+  }
+}

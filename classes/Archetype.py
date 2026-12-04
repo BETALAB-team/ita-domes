@@ -45,7 +45,7 @@ class Archetypes(object):
         
         n_finestre =  n_fin_legno + n_fin_met + n_fin_pvc      
         n_finestre = 2 if n_finestre == 0 else n_finestre
-        self.area_fin = n_finestre * 1.2*1.4
+        self.area_fin = istat_df["window_area_m2"][i] if "window_area_m2" in istat_df else n_finestre * 1.2*1.4
         
         building_age_class = building_age[i]
         external_wall_material= external_wall_typology[i]
@@ -94,7 +94,8 @@ class Archetypes(object):
         elif window_frame_material== 2: self.window_frame_material= "MetalFrame"
         else: print("No building window frame material assignment") 
      
-        if   floor_surface_class==1: self.floorArea = 15; # [mq]
+        if "floor_area_m2" in istat_df: self.floorArea = istat_df["floor_area_m2"][i]
+        elif floor_surface_class==1: self.floorArea = 15; # [mq]
         elif floor_surface_class==2: self.floorArea = 30 # [mq]
         elif floor_surface_class==3: self.floorArea = 50 # [mq]
         elif floor_surface_class==4: self.floorArea = 75 # [mq]

@@ -5,8 +5,8 @@ Created on Tue Apr 30 12:05:03 2024
 @author: vivijac14771
 """
 
-import sys
-sys.path.insert(0, r"C:\Projects\ita-domes")
+import argparse
+from pathlib import Path
 
 from funcs.io_functions import read_istat_data, read_appliances_data, read_weather_data, read_envelopes_data
 from funcs.main_functions import process_building_data, process_users_data, process_HVAC_data, process_results 
@@ -16,6 +16,12 @@ import logging
 random.seed(10)
 logging.getLogger().setLevel(logging.CRITICAL)
 
+parser = argparse.ArgumentParser(description="Run the 2013 household simulation with selected weather.")
+parser.add_argument("--era5-dir", type=Path, help="Directory containing the ERA5 year folders")
+parser.add_argument("--weather-year", type=int, choices=(2012, 2020), help="Historical ERA5 weather year")
+args = parser.parse_args()
+if (args.era5_dir is None) != (args.weather_year is None):
+    parser.error("--era5-dir and --weather-year must be provided together")
 
 #%% (1) Lettura e importazione dei dati di input
 
@@ -28,9 +34,10 @@ istat_data = read_istat_data(year = 2013,
 appliances_data = read_appliances_data(year = 2013)
 
 # lettura file climatici (CTI, ARPA)
-weather_data = read_weather_data(year = 2013,   
+weather_data = read_weather_data(year = args.weather_year or 2013,
                                  replace_data = True,
-                                 month_resample = True)
+                                 month_resample = True,
+                                 era5_dir=args.era5_dir)
 
 envelopes_data = read_envelopes_data(istat_data['selected_buildings'])
 
@@ -45,7 +52,8 @@ consumption_appliances = simulate_appliances(appliances_data, istat_data)
 users_data = process_users_data(istat_data, consumption_appliances)
 
 # associazione edificio, impianti e elettrodomestici in base alle risposte istat
-buildings_data = process_building_data(istat_data, envelopes_data, consumption_appliances, users_data)
+buildings_data = process_building_data(istat_data, envelopes_data, consumption_appliances, users_data,
+                                      province_by_region=weather_data.get("province_by_region"))
 
 # associazione edificio, impianti e elettrodomestici in base alle risposte istat
 buildings_data, _ = process_HVAC_data(istat_data, buildings_data, consumption_appliances)
@@ -61,7 +69,8 @@ consumption_hvac = simulate_hvac(buildings_data, weather_data, output_folder = N
 #%% (5) Processing dei risultati
 
 # summary risultati per ogni utente
-output_path = "C:\Data\grins\sim_istat2013_weather2013"
+output_path = (str(Path("output") / f"sim_istat2013_era5_{args.weather_year}")
+               if args.era5_dir is not None else r"C:\Data\grins\sim_istat2013_weather2013")
 res = process_results(output_path, consumption_appliances, consumption_hvac, buildings_data,
                       save_results = True)
 
