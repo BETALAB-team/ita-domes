@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ita-domes-manuscript"
+version = "1.0.0"
+description = "Reproduce the ita-domes 2013 and 2021 manuscript results"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26,<3", "pandas>=2.2,<3", "matplotlib>=3.9,<4", "pyshp>=2.3,<3"]
+
+[project.scripts]
+ita-domes-manuscript = "itadomes_reproduction.cli:main"
+
+[tool.setuptools]
+packages = ["itadomes_reproduction"]
+package-dir = {itadomes_reproduction = "."}
+
+[tool.setuptools.package-data]
+itadomes_reproduction = ["profile.json"]

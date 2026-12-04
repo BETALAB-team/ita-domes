@@ -79,7 +79,7 @@ from classes.HVAC_Systems import _Heating_GRINS, _Cooling_GRINS
 
 
 
-def process_building_data(istat_data, envelopes_data, consumption_appliances, user_data):
+def process_building_data(istat_data, envelopes_data, consumption_appliances, user_data, *, province_by_region=None):
     
     tic = time.process_time()
     
@@ -197,7 +197,8 @@ def process_building_data(istat_data, envelopes_data, consumption_appliances, us
         # SPOSTARE QUESTO IN read_istat_data e fare in modo che sia dipendente anche dal CoeffRiporto
         building_data[i]['Location']['Provincia'] = scegli_provincia_distr(building_data[i]['Location']['Regione'], 
                                                                     istat.loc[i]['rand'], 
-                                                                    sort_by = 'Numero_edifici')
+                                                                    sort_by = 'Numero_edifici',
+                                                                    province_by_region=province_by_region)
 
 
     comp_time = time.process_time() - tic
@@ -207,7 +208,7 @@ def process_building_data(istat_data, envelopes_data, consumption_appliances, us
 
 #%%
 
-def process_HVAC_data(dataset, buildings_data, consumption_appliances):
+def process_HVAC_data(dataset, buildings_data, consumption_appliances, *, secondary_biomass=False):
     
     # file_matrici = os.path.join(main_wd, 'resources','HVAC_data','Impianti.xlsx')
 
@@ -223,6 +224,7 @@ def process_HVAC_data(dataset, buildings_data, consumption_appliances):
     
     for bd_k, bd_data in buildings_data.items():
         
+        bd_data['Building_services'].pop("secondary_biomass", None)
         bd_data['Building_services']['eff_emission'] = info_impianti.loc[bd_k]['emissione']
         bd_data['Building_services']['eff_distribution'] = info_impianti.loc[bd_k]['distribuzione']
         bd_data['Building_services']['eff_regulation'] = info_impianti.loc[bd_k]['regolazione']
@@ -263,6 +265,9 @@ def process_HVAC_data(dataset, buildings_data, consumption_appliances):
                                                             "Fancoil":7,
                                                             }[info_impianti.loc[bd_k]['TipoEmettitore']]
     
+    if secondary_biomass:
+        from funcs.secondary_biomass_2013 import configure_buildings
+        configure_buildings(dataset["istat"], buildings_data)
     return buildings_data,  info_impianti
 
 
@@ -313,6 +318,11 @@ def process_users_data(istat_data, consumption_appliances):
 #%%
 
 def simulate_appliances(appliances_data, istat_data):
+    if istat_data.get("year") == 2021:
+        from funcs.appliance_profiles_2021 import end_use_inputs, estimate_appliances_2021
+
+        components = estimate_appliances_2021(istat_data["istat"], appliances_data)
+        return {"end_uses": components, "el_cons": end_use_inputs(components)}
     
     tic = time.process_time()
     
@@ -439,6 +449,18 @@ def simulate_hvac(building_data, weather_data, **kwargs):
     
     output_folder=kwargs['output_folder']
     model=kwargs['model']
+    sensible_only = kwargs.get("sensible_only", False)
+    fast_sensible_setup = kwargs.get("fast_sensible_setup", False)
+    if sensible_only:
+        if model != "1C" or output_folder is not None or not kwargs.get("hourly_results"):
+            raise ValueError("sensible_only requires hourly 1C results with no output folder")
+        from eureca_building.config import CONFIG
+        from eureca_building.fluids_properties import air_properties
+        from funcs.sensible_1c import annual_zone_load, prepare_zone, replay_zone
+        hourly_index = pd.date_range(CONFIG.start_date, periods=CONFIG.number_of_time_steps,
+                                     freq=f"{CONFIG.time_step}s")
+        zone_cache = kwargs.get("sensible_zone_cache")
+        model_keys = kwargs.get("sensible_model_keys")
     
     
     print("\nBuilding simulation started:")
@@ -468,6 +490,11 @@ def simulate_hvac(building_data, weather_data, **kwargs):
         
         prov = location['Provincia']         
         weather_file = weather_data["eureca_class"][prov]
+        cache_key = (prov, model_keys[bd_k]) if sensible_only and zone_cache is not None else None
+        if cache_key is not None and cache_key in zone_cache:
+            load = replay_zone(zone_cache[cache_key], usage, CONFIG)
+            results_dict[bd_k] = pd.DataFrame({"TZ sensible load [W]": load}, index=hourly_index)
+            continue
         
         # print(bd_k)
         
@@ -816,6 +843,20 @@ def simulate_hvac(building_data, weather_data, **kwargs):
         tz1.add_infiltration(inf_obj)
         tz_inf = tz1.calc_infiltration(weather_file)
 
+        if sensible_only and fast_sensible_setup:
+            default_cooling_sigma = tz1.cooling_sigma["1C"]
+            tz1.heating_sigma = _Heating_GRINS(heating_system_info=services).sigma
+            tz1.cooling_sigma = _Cooling_GRINS(cooling_system_info=services).sigma
+            prepared_observer = kwargs.get("prepared_zone_observer")
+            if prepared_observer is not None:
+                prepared_observer(bd_k, tz1, weather_file, default_cooling_sigma, bd_dict_info)
+            prepared = prepare_zone(tz1, weather_file, CONFIG, air_properties["specific_heat"], default_cooling_sigma)
+            if cache_key is not None:
+                zone_cache[cache_key] = prepared
+            load = replay_zone(prepared, usage, CONFIG)
+            results_dict[bd_k] = pd.DataFrame({"TZ sensible load [W]": load}, index=hourly_index)
+            continue
+
         ahu = AirHandlingUnit(
         "ahu",
         vent_obj,
@@ -831,18 +872,17 @@ def simulate_hvac(building_data, weather_data, **kwargs):
     )
 
 
-        dhw_1 = DomesticHotWater(
-            "dhw_1",
-            calculation_method="Number of occupants",
-            n_of_occupants = usage['n_px'],
-        )
-        
-        
-        tz1.add_domestic_hot_water(weather_file, dhw_1)
+        if not sensible_only:
+            dhw_1 = DomesticHotWater(
+                "dhw_1",
+                calculation_method="Number of occupants",
+                n_of_occupants=usage['n_px'],
+            )
+            tz1.add_domestic_hot_water(weather_file, dhw_1)
         
         if model == 'MeanMonthly':
             bd = Building(f"Bd {bd_k}", thermal_zones_list=[tz1], model = '1C')
-            bd.heating_system = _Heating_GRINS(heating_system_info = services)
+            bd.heating_system = _Heating_GRINS(heating_system_info = services, secondary_zone=tz1)
             bd.cooling_system = _Cooling_GRINS(cooling_system_info = services)
             tz1.heating_sigma = bd.heating_system.sigma
             tz1.cooling_sigma = bd.cooling_system.sigma
@@ -857,10 +897,20 @@ def simulate_hvac(building_data, weather_data, **kwargs):
             
             tz1.design_sensible_cooling_load(weather_file, model = model)
             tz1.design_heating_load(weather_file.hourly_data["out_air_db_temperature"].min() - 15.)
+            if sensible_only:
+                default_cooling_sigma = tz1.cooling_sigma["1C"]
+                tz1.heating_sigma = _Heating_GRINS(heating_system_info=services).sigma
+                tz1.cooling_sigma = _Cooling_GRINS(cooling_system_info=services).sigma
+                load = annual_zone_load(tz1, weather_file, CONFIG, air_properties["specific_heat"])
+                if cache_key is not None:
+                    zone_cache[cache_key] = prepare_zone(
+                        tz1, weather_file, CONFIG, air_properties["specific_heat"], default_cooling_sigma)
+                results_dict[bd_k] = pd.DataFrame({"TZ sensible load [W]": load}, index=hourly_index)
+                continue
     
             bd = Building(f"Bd {bd_k}", thermal_zones_list=[tz1], model = model)
     
-            bd.heating_system = _Heating_GRINS(heating_system_info = services)
+            bd.heating_system = _Heating_GRINS(heating_system_info = services, secondary_zone=tz1)
             bd.cooling_system = _Cooling_GRINS(cooling_system_info = services)
             tz1.heating_sigma = bd.heating_system.sigma
             tz1.cooling_sigma = bd.cooling_system.sigma
@@ -871,8 +921,11 @@ def simulate_hvac(building_data, weather_data, **kwargs):
             
             df_res = df_res.droplevel(1, axis = 1)
             
-            df_res_res = df_res.resample('ME').sum()
-            df_res_res.iloc[:,16:20] = df_res.iloc[:,16:20].resample('ME').mean()
+            if kwargs.get("hourly_results", False):
+                df_res_res = df_res
+            else:
+                df_res_res = df_res.resample('ME').sum()
+                df_res_res.iloc[:,16:20] = df_res.iloc[:,16:20].resample('ME').mean()
 
         results_dict[bd_k] = df_res_res
         

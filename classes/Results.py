@@ -114,7 +114,7 @@ class Process(object):
         self.df['heating_wood_MJ'] = self.df['heating_wood_kg']*self.fuel_properties['LHV'].loc['Wood']
         self.df['heating_wood_kWh'] = self.df['heating_wood_MJ']/3.6
         
-        self.df['heating_pellet_kg'] = self.hvac_df.get('Heating system wood consumption [kg]')
+        self.df['heating_pellet_kg'] = self.hvac_df.get('Heating system pellet consumption [kg]')
         self.df['heating_pellet_MJ'] = self.df['heating_pellet_kg']*self.fuel_properties['LHV'].loc['Pellets']
         self.df['heating_pellet_kWh'] = self.df['heating_pellet_MJ']/3.6
         

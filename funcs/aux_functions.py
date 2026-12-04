@@ -73,7 +73,13 @@ def wrn(message):
     
 #%%
 
-def scegli_provincia_distr(reg, rand, sort_by = 'Numero_edifici'):
+def scegli_provincia_distr(reg, rand, sort_by = 'Numero_edifici', *, province_by_region=None):
+
+    if province_by_region is not None:
+        try:
+            return province_by_region[reg]
+        except KeyError as error:
+            raise ValueError(f"No weather province assigned for region {reg!r}") from error
 
     # os.path.join(main_wd, 'resources', 'istat_data', 'residential_buildings_census.csv')
     istat_path = impresources.files(istat_data_file) / ('residential_buildings_census.csv')

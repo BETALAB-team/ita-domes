@@ -688,6 +688,10 @@ class Refrigerators_CE:
         return bdData
 
 ''' GRANDI ELETTRODOMESTICI (Lavatrici, Asciugatrici e Lavastoviglie) (database)'''
+def annual_cycles_2013(weekly_cycles, operating_weeks=47):
+    return (weekly_cycles * operating_weeks).where(weekly_cycles.ne(98), 12)
+
+
 def loadAppliances_CE(istat,db_appliances):
     
     appliances_idata = istat#.iloc[:n_data,[0,303,304,305,306,307,311,313,314,316,376,377,378,88]]
@@ -902,12 +906,14 @@ class Appliances__CE:
         '''DryerMachines'''   
 
         cycle_demand = 1 #kWh/cycle
-        self.Dryer_demand = (self.n_DryerCycles)*(cycle_demand)*weeks
+        # ISTAT 2013 code 98 means one cycle per month or less.
+        # Use its upper bound, 12 cycles a year, for occasional use.
+        self.Dryer_demand = annual_cycles_2013(self.n_DryerCycles, weeks) * cycle_demand
         
         '''Dishwashers'''   
 
         cycle_demand = 1.5 # kWh/cycle
-        self.Dishwasher_demand = (self.n_DishWashCycle)*(cycle_demand)*weeks       
+        self.Dishwasher_demand = annual_cycles_2013(self.n_DishWashCycle, weeks) * cycle_demand
         
         
         self.big_appliances_demand=(self.WashingMachine_demand+self.Dryer_demand+self.Dishwasher_demand)

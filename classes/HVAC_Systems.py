@@ -11,6 +11,8 @@ from eureca_building.fluids_properties import fuels_pci
 
 class _Heating_GRINS(System):
 
+    secondary_biomass = None
+    secondary_zone = None
     gas_consumption = 0
     electric_consumption = 0
     wood_consumption = 0
@@ -68,6 +70,19 @@ class _Heating_GRINS(System):
         # In case of HP needs to be changed
         self.total_efficiency = self.emission_control_efficiency * self.distribution_efficiency * self.generation_efficiency
         self.dhw_total_efficiency = self.dhw_emission_control_efficiency * self.dhw_distribution_efficiency * self.dhw_generation_efficiency
+
+        self.secondary_biomass = self.system_info.get("secondary_biomass")
+        self.secondary_zone = kwargs.get("secondary_zone")
+        if self.secondary_biomass is not None:
+            wood = np.asarray(self.secondary_biomass["wood_fraction"], dtype=float)
+            pellet = np.asarray(self.secondary_biomass["pellet_fraction"], dtype=float)
+            if (wood.shape != (CONFIG.number_of_time_steps_year,) or pellet.shape != wood.shape
+                    or not np.isfinite(wood + pellet).all() or np.any(wood < 0)
+                    or np.any(pellet < 0) or np.any(wood + pellet > 1)):
+                raise ValueError("Invalid hourly secondary biomass fractions")
+            for fuel in ("wood", "pellet"):
+                if not 0 < self.secondary_biomass[f"{fuel}_efficiency"] <= 1:
+                    raise ValueError("Invalid secondary biomass efficiency")
 
         # Input Data
         # self.PCI_natural_gas = fuels_pci["Natural Gas"]  # [Wh/Nm3]
@@ -135,7 +150,13 @@ class _Heating_GRINS(System):
         self.gasoline_consumption = 0
         self.lpg_consumption = 0
 
-        total_energy = heat_flow / self.total_efficiency
+        wood_heat = pellet_heat = 0.
+        if self.secondary_biomass is not None:
+            sensible_heat = heat_flow if self.secondary_zone is None else self.secondary_zone.sensible_zone_load
+            available_heat = min(max(sensible_heat, 0.), max(heat_flow, 0.))
+            wood_heat = available_heat * self.secondary_biomass["wood_fraction"][t]
+            pellet_heat = available_heat * self.secondary_biomass["pellet_fraction"][t]
+        total_energy = (heat_flow - wood_heat - pellet_heat) / self.total_efficiency
 
         if "Oil" in self.fuel_type:
             self.oil_consumption = total_energy / CONFIG.ts_per_hour / fuels_pci["Oil"]
@@ -156,6 +177,10 @@ class _Heating_GRINS(System):
             self.electric_consumption = total_energy / CONFIG.ts_per_hour / self.COP
         elif "DH" in self.fuel_type:
             self.DH_consumption = total_energy / CONFIG.ts_per_hour
+
+        if self.secondary_biomass is not None:
+            self.wood_consumption += wood_heat / self.secondary_biomass["wood_efficiency"] / CONFIG.ts_per_hour / fuels_pci["Wood"]
+            self.pellet_consumption += pellet_heat / self.secondary_biomass["pellet_efficiency"] / CONFIG.ts_per_hour / fuels_pci["Pellets"]
 
         dhw_total_energy = dhw_flow / self.dhw_total_efficiency
 
@@ -195,6 +220,8 @@ class _Heating_GRINS(System):
         dhw_flow : float
             required power  [Wh]
         '''
+        if self.secondary_biomass is not None:
+            raise ValueError("Secondary biomass schedules require hourly simulation")
         # Corrected efficiency and losses at nominal power
 
         self.oil_consumption = 0
